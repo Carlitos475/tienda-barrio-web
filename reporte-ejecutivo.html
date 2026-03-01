@@ -1,0 +1,186 @@
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe Ejecutivo - Tienda de Barrio</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="executive-body">
+  <main class="executive-report">
+
+    <header class="executive-header">
+      <div>
+        <div class="executive-kicker">Informe ejecutivo</div>
+        <h1 id="ejecutivo-nombre-tienda">Tienda de Barrio</h1>
+        <p id="ejecutivo-subtitulo" class="executive-subtitle">Panel administrador</p>
+      </div>
+
+      <div class="executive-meta">
+        <p><strong>Administrador:</strong> <span id="ejecutivo-administrador">Administrador</span></p>
+        <p><strong>Fecha de generación:</strong> <span id="ejecutivo-fecha">--</span></p>
+      </div>
+    </header>
+
+    <section class="executive-actions no-print">
+      <button class="btn btn--outline" onclick="window.close()">Cerrar</button>
+      <button id="btn-imprimir-ejecutivo" class="btn btn--primary" type="button">
+        Imprimir / Guardar PDF
+      </button>
+    </section>
+
+    <section class="executive-summary-grid">
+      <article class="executive-card">
+        <span class="executive-card__label">Ventas acumuladas</span>
+        <strong id="ejecutivo-ventas">$ 0</strong>
+      </article>
+
+      <article class="executive-card">
+        <span class="executive-card__label">Costo de lo vendido</span>
+        <strong id="ejecutivo-costos">$ 0</strong>
+      </article>
+
+      <article class="executive-card">
+        <span class="executive-card__label">Gastos acumulados</span>
+        <strong id="ejecutivo-gastos">$ 0</strong>
+      </article>
+
+      <article class="executive-card">
+        <span class="executive-card__label">Fiado pendiente</span>
+        <strong id="ejecutivo-fiados">$ 0</strong>
+      </article>
+
+      <article class="executive-card executive-card--accent">
+        <span class="executive-card__label">Utilidad estimada</span>
+        <strong id="ejecutivo-utilidad">$ 0</strong>
+      </article>
+    </section>
+
+    <section class="executive-section">
+      <div class="executive-section__header">
+        <h2>Resumen financiero visual</h2>
+        <p>Comparación entre ventas, costos, gastos y utilidad.</p>
+      </div>
+      <div class="executive-chart-box">
+        <canvas id="grafico-ejecutivo"></canvas>
+      </div>
+    </section>
+
+    <section class="executive-two-columns">
+      <section class="executive-section">
+        <div class="executive-section__header">
+          <h2>Cómo se calcula la utilidad</h2>
+          <p>Fórmula sencilla para interpretar el resultado.</p>
+        </div>
+
+        <table class="table executive-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ejecutivo-utilidad">
+            <tr>
+              <td>Ventas acumuladas</td>
+              <td>$ 0</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="executive-section">
+        <div class="executive-section__header">
+          <h2>Lectura rápida</h2>
+          <p>Interpretación práctica para el tendero.</p>
+        </div>
+
+        <div class="executive-insights">
+          <article class="executive-insight">
+            <h3>Ventas acumuladas</h3>
+            <p>Representan todo el dinero ingresado por ventas registradas.</p>
+          </article>
+
+          <article class="executive-insight">
+            <h3>Costo de lo vendido</h3>
+            <p>Es lo que costaron los productos que ya fueron vendidos.</p>
+          </article>
+
+          <article class="executive-insight">
+            <h3>Gastos acumulados</h3>
+            <p>Incluyen pagos del negocio como servicios, arriendo y otros egresos.</p>
+          </article>
+
+          <article class="executive-insight">
+            <h3>Utilidad estimada</h3>
+            <p>Es lo que queda después de restar costos y gastos a las ventas.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="executive-two-columns">
+      <section class="executive-section">
+        <div class="executive-section__header">
+          <h2>Resumen por medio de pago</h2>
+          <p>Distribución de ingresos por forma de pago.</p>
+        </div>
+
+        <table class="table executive-table">
+          <thead>
+            <tr>
+              <th>Medio de pago</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ejecutivo-medios">
+            <tr>
+              <td colspan="2">Sin datos</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="executive-section">
+        <div class="executive-section__header">
+          <h2>Productos más vendidos</h2>
+          <p>Ranking por unidades vendidas.</p>
+        </div>
+
+        <table class="table executive-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ejecutivo-productos">
+            <tr>
+              <td colspan="2">Sin datos</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <footer class="executive-footer">
+      <p>
+        Este informe resume el comportamiento general del negocio y sirve como apoyo para revisar ventas,
+        costos, gastos, cartera y utilidad estimada.
+      </p>
+    </footer>
+  </main>
+  <script src="js/auth.js"></script>
+  <script src="js/reportes.js"></script>
+  <script src="data/productos-data.js"></script>
+  <script src="data/ventas-data.js"></script>
+  <script src="data/gastos-data.js"></script>
+  <script src="data/fiados-data.js"></script>
+  <script src="data/configuracion-data.js"></script>
+  <script src="js/reporte-ejecutivo.js"></script>
+</body>
+</html> 

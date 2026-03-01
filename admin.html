@@ -1,0 +1,173 @@
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel - Tienda de Barrio</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo">TB</div>
+        <div class="brand-text">
+          <span class="brand-title">Tienda de Barrio</span>
+          <span class="brand-subtitle">Panel administrador</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="admin.html" class="nav-item nav-item--active">Dashboard</a>
+        <a href="productos.html" class="nav-item">Productos</a>
+        <a href="compras.html" class="nav-item">Compras</a>
+        <a href="ventas.html" class="nav-item">Ventas</a>
+        <a href="fiados.html" class="nav-item">Fiados</a>
+        <a href="gastos.html" class="nav-item">Gastos</a>
+        <a href="reportes.html" class="nav-item">Reportes</a>
+        <a href="configuracion.html" class="nav-item">Configuración</a>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar__content">
+          <div class="page-badge">Panel principal</div>
+          <p id="saludo-usuario" class="topbar__greeting">Hola</p>
+          <h1>Resumen de tu tienda hoy</h1>
+          <p class="topbar__subtitle">
+            Controla tu inventario, ventas, fiados y stock desde un solo lugar.
+          </p>
+          <p id="fecha-actual" class="topbar__date">Fecha actual</p>
+        </div>
+
+        <div class="topbar__user">
+          <div class="user-chip">
+            <span class="user-chip__dot"></span>
+            <span class="user-name" id="nombre-usuario">Administrador</span>
+          </div>
+          <button class="btn btn--outline">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <!-- TARJETAS -->
+      <section class="cards-grid">
+        <article class="card stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">💰</span>
+            <span class="stat-card__tag">Hoy</span>
+          </div>
+          <h3>Ventas de hoy</h3>
+          <p class="card__value" id="ventas-hoy">$ 0.000</p>
+          <p class="card__label">Total vendido en el día</p>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">📈</span>
+            <span class="stat-card__tag">Rentabilidad</span>
+          </div>
+          <h3>Ganancia estimada</h3>
+          <p class="card__value" id="ganancia-estimada">$ 0.000</p>
+          <p class="card__label">Después de costos de producto</p>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">🧾</span>
+            <span class="stat-card__tag">Cartera</span>
+          </div>
+          <h3>Fiado pendiente</h3>
+          <p class="card__value" id="fiado-pendiente">$ 0.000</p>
+          <p class="card__label">Suma de cuentas por cobrar</p>
+        </article>
+
+        <article class="card card--alert stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">⚠️</span>
+            <span class="stat-card__tag">Inventario</span>
+          </div>
+          <h3>Stock en alerta</h3>
+          <p class="card__value" id="stock-alerta">0 productos</p>
+          <p class="card__label">Por debajo del mínimo</p>
+        </article>
+      </section>
+
+      <!-- TABLAS -->
+      <section class="grid-2">
+        <article class="card section-card">
+          <div class="card__header">
+            <div>
+              <h2>Últimas ventas</h2>
+              <p class="section-helper">Resumen rápido de movimientos recientes</p>
+            </div>
+            <a href="ventas.html" class="btn btn--ghost">Ver todas</a>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Medio</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-ultimas-ventas">
+              <tr>
+                <td>--/--/----</td>
+                <td>$ 0.000</td>
+                <td>EFECTIVO</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card section-card">
+          <div class="card__header">
+            <div>
+              <h2>Fiados recientes</h2>
+              <p class="section-helper">Clientes con saldo pendiente actual</p>
+            </div>
+            <a href="fiados.html" class="btn btn--ghost">Ver fiados</a>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Saldo</th>
+                <th>Días</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-fiados-recientes">
+              <tr>
+                <td>Sin datos</td>
+                <td>$ 0.000</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="data/productos-data.js"></script>
+  <script src="data/ventas-data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

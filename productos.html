@@ -1,0 +1,178 @@
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos - Tienda de Barrio</title>
+
+  <!-- Archivo principal de estilos -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Fuente del proyecto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo">TB</div>
+        <div class="brand-text">
+          <span class="brand-title">Tienda de Barrio</span>
+          <span class="brand-subtitle">Panel administrador</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <!-- Ahora ya empezamos a navegar entre páginas reales -->
+        <a href="admin.html" class="nav-item">Dashboard</a>
+        <a href="productos.html" class="nav-item nav-item--active">Productos</a>
+        <a href="compras.html" class="nav-item">Compras</a>
+        <a href="ventas.html" class="nav-item">Ventas</a>
+        <a href="#" class="nav-item">Fiados</a>
+        <a href="gastos.html" class="nav-item">Gastos</a>
+        <a href="reportes.html" class="nav-item">Reportes</a>
+        <a href="configuracion.html" class="nav-item">Configuración</a>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="topbar__greeting">Gestión de inventario</p>
+          <h1>Productos de la tienda</h1>
+          <p class="topbar__subtitle">
+            Consulta, busca y registra productos del inventario.
+          </p>
+        </div>
+
+        <div class="topbar__user">
+          <span class="user-name">Administrador</span>
+          <button class="btn btn--outline">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <!-- BLOQUE SUPERIOR DE ACCIONES -->
+<div class="panel-toolbar">
+  <div class="panel-toolbar__left">
+    <input
+      type="text"
+      id="buscador-productos"
+      class="input-search"
+      placeholder="Buscar por nombre, código o categoría"
+    />
+  </div>
+
+  <div class="panel-toolbar__right">
+    <button id="btn-toggle-formulario" class="btn btn--primary" type="button">
+      Agregar producto
+    </button>
+  </div>
+</div>
+
+      <!-- FORMULARIO DE PRODUCTOS -->
+      <section id="panel-formulario-producto" class="card form-panel hidden">
+        <div class="card__header">
+          <h2>Registrar nuevo producto</h2>
+        </div>
+
+        <form id="form-producto" class="form-grid">
+          <div class="form-group">
+            <label for="codigo">Código</label>
+            <input type="text" id="codigo" name="codigo" placeholder="Ej: P001" required />
+          </div>
+
+          <div class="form-group">
+            <label for="nombre">Nombre del producto</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Arroz Diana 500g" required />
+          </div>
+
+          <div class="form-group">
+            <label for="categoria">Categoría</label>
+            <input type="text" id="categoria" name="categoria" placeholder="Ej: Abarrotes" required />
+          </div>
+
+          <div class="form-group">
+            <label for="precioCompra">Precio de compra</label>
+            <input type="number" id="precioCompra" name="precioCompra" placeholder="Ej: 2200" required />
+          </div>
+
+          <div class="form-group">
+            <label for="precioVenta">Precio de venta</label>
+            <input type="number" id="precioVenta" name="precioVenta" placeholder="Ej: 3000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="stock">Stock actual</label>
+            <input type="number" id="stock" name="stock" placeholder="Ej: 20" required />
+          </div>
+
+          <div class="form-group">
+            <label for="stockMinimo">Stock mínimo</label>
+            <input type="number" id="stockMinimo" name="stockMinimo" placeholder="Ej: 5" required />
+          </div>
+
+          <div class="form-group">
+            <label for="unidad">Unidad de medida</label>
+            <select id="unidad" name="unidad" required>
+              <option value="">Seleccione</option>
+              <option value="Unidad">Unidad</option>
+              <option value="Paquete">Paquete</option>
+              <option value="Bolsa">Bolsa</option>
+              <option value="Botella">Botella</option>
+              <option value="Litro">Litro</option>
+              <option value="Kilo">Kilo</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar producto</button>
+            <button type="button" id="btn-cancelar-formulario" class="btn btn--outline">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TABLA DE PRODUCTOS -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Listado de productos</h2>
+          <span id="contador-productos" class="table-counter">0 productos</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Compra</th>
+              <th>Venta</th>
+              <th>Stock</th>
+              <th>Mínimo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-productos">
+            <tr>
+              <td colspan="8">Cargando productos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Primero datos, luego lógica -->
+   <script src="js/auth.js"></script>
+<script src="js/productos.js"></script>
+  <script src="data/productos-data.js"></script>
+  <script src="js/productos.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ventas - Tienda de Barrio</title>
+
+  <!-- Archivo principal de estilos -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Fuente del proyecto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo">TB</div>
+        <div class="brand-text">
+          <span class="brand-title">Tienda de Barrio</span>
+          <span class="brand-subtitle">Panel administrador</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="admin.html" class="nav-item">Dashboard</a>
+        <a href="productos.html" class="nav-item">Productos</a>
+        <a href="compras.html" class="nav-item">Compras</a>
+        <a href="ventas.html" class="nav-item nav-item--active">Ventas</a>
+        <a href="fiados.html" class="nav-item">Fiados</a>
+        <a href="gastos.html" class="nav-item">Gastos</a>
+        <a href="reportes.html" class="nav-item">Reportes</a>
+        <a href="configuracion.html" class="nav-item">Configuración</a>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="topbar__greeting">Registro de ventas</p>
+          <h1>Nueva venta</h1>
+          <p class="topbar__subtitle">
+            Selecciona productos, define cantidades y registra la venta.
+          </p>
+        </div>
+
+        <div class="topbar__user">
+          <span class="user-name">Administrador</span>
+          <button class="btn btn--outline">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <!-- FORMULARIO SUPERIOR -->
+      <section class="ventas-grid">
+        <!-- Panel izquierdo: agregar productos -->
+        <article class="card">
+          <div class="card__header">
+            <h2>Agregar producto a la venta</h2>
+          </div>
+
+          <div class="form-grid form-grid--ventas">
+            <div class="form-group">
+              <label for="select-producto">Producto</label>
+              <select id="select-producto">
+                <option value="">Seleccione un producto</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cantidad-producto">Cantidad</label>
+              <input type="number" id="cantidad-producto" min="1" value="1" />
+            </div>
+
+            <div class="form-group">
+              <label for="medio-pago">Medio de pago</label>
+              <select id="medio-pago">
+                <option value="EFECTIVO">Efectivo</option>
+                <option value="TARJETA">Tarjeta</option>
+                <option value="FIADO">Fiado</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cliente-fiado">Cliente</label>
+              <input
+                type="text"
+                id="cliente-fiado"
+                placeholder="Solo si la venta es fiada"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-agregar-detalle" class="btn btn--primary" type="button">
+              Agregar al detalle
+            </button>
+            <button id="btn-limpiar-venta" class="btn btn--outline" type="button">
+              Limpiar venta
+            </button>
+          </div>
+        </article>
+
+        <!-- Panel derecho: resumen -->
+        <article class="card">
+          <div class="card__header">
+            <h2>Resumen de venta</h2>
+          </div>
+
+          <div class="resumen-venta">
+            <div class="resumen-item">
+              <span>Items agregados</span>
+              <strong id="resumen-items">0</strong>
+            </div>
+
+            <div class="resumen-item">
+              <span>Subtotal</span>
+              <strong id="resumen-subtotal">$ 0</strong>
+            </div>
+
+            <div class="resumen-item">
+              <span>Total</span>
+              <strong id="resumen-total">$ 0</strong>
+            </div>
+
+            <div class="resumen-item">
+              <span>Medio de pago</span>
+              <strong id="resumen-medio-pago">EFECTIVO</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TABLA DETALLE DE VENTA -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Detalle de la venta</h2>
+          <button id="btn-registrar-venta" class="btn btn--primary" type="button">
+            Registrar venta
+          </button>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Precio unitario</th>
+              <th>Subtotal</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-detalle-venta">
+            <tr>
+              <td colspan="6">No hay productos agregados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- HISTORIAL SIMPLE -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Ventas registradas</h2>
+          <span id="contador-ventas" class="table-counter">0 ventas</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Medio</th>
+              <th>Cliente</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ventas-registradas">
+            <tr>
+              <td colspan="5">No hay ventas registradas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Importante: primero productos, luego ventas base, luego lógica -->
+   <script src="js/auth.js"></script>
+<script src="js/ventas.js"></script>
+  <script src="data/productos-data.js"></script>
+  <script src="data/ventas-data.js"></script>
+  <script src="js/ventas.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gastos - Tienda de Barrio</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo">TB</div>
+        <div class="brand-text">
+          <span class="brand-title">Tienda de Barrio</span>
+          <span class="brand-subtitle">Panel administrador</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="admin.html" class="nav-item">Dashboard</a>
+        <a href="productos.html" class="nav-item">Productos</a>
+        <a href="compras.html" class="nav-item">Compras</a>
+        <a href="ventas.html" class="nav-item">Ventas</a>
+        <a href="fiados.html" class="nav-item">Fiados</a>
+        <a href="gastos.html" class="nav-item nav-item--active">Gastos</a>
+        <a href="reportes.html" class="nav-item">Reportes</a>
+        <a href="configuracion.html" class="nav-item">Configuración</a>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="topbar__greeting">Control de egresos</p>
+          <h1>Gestión de gastos</h1>
+          <p class="topbar__subtitle">
+            Registra y consulta los gastos operativos de la tienda.
+          </p>
+        </div>
+
+        <div class="topbar__user">
+          <span class="user-name">Administrador</span>
+          <button class="btn btn--outline">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <!-- TARJETAS RESUMEN -->
+      <section class="cards-grid">
+        <article class="card">
+          <h3>Total de gastos</h3>
+          <p class="card__value" id="gastos-total">$ 0</p>
+          <p class="card__label">Suma de todos los egresos</p>
+        </article>
+
+        <article class="card">
+          <h3>Registros</h3>
+          <p class="card__value" id="gastos-cantidad">0</p>
+          <p class="card__label">Cantidad de gastos registrados</p>
+        </article>
+
+        <article class="card">
+          <h3>Hoy</h3>
+          <p class="card__value" id="gastos-hoy">$ 0</p>
+          <p class="card__label">Gastos registrados hoy</p>
+        </article>
+
+        <article class="card card--alert">
+          <h3>Categorías usadas</h3>
+          <p class="card__value" id="gastos-categorias">0</p>
+          <p class="card__label">Tipos de gasto registrados</p>
+        </article>
+      </section>
+
+      <!-- FORMULARIO -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Registrar gasto</h2>
+        </div>
+
+        <form id="form-gasto" class="form-grid">
+          <div class="form-group">
+            <label for="tipo-gasto">Tipo de gasto</label>
+            <select id="tipo-gasto" required>
+              <option value="">Seleccione</option>
+              <option value="Servicios públicos">Servicios públicos</option>
+              <option value="Arriendo">Arriendo</option>
+              <option value="Papelería">Papelería</option>
+              <option value="Mantenimiento">Mantenimiento</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Compras menores">Compras menores</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="monto-gasto">Monto</label>
+            <input type="number" id="monto-gasto" min="1" placeholder="Ej: 25000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="forma-pago-gasto">Forma de pago</label>
+            <select id="forma-pago-gasto" required>
+              <option value="">Seleccione</option>
+              <option value="EFECTIVO">Efectivo</option>
+              <option value="TRANSFERENCIA">Transferencia</option>
+              <option value="TARJETA">Tarjeta</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion-gasto">Descripción</label>
+            <input type="text" id="descripcion-gasto" placeholder="Ej: Pago del agua del local" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar gasto</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TABLA -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Listado de gastos</h2>
+          <span id="contador-gastos" class="table-counter">0 registros</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Forma de pago</th>
+              <th>Descripción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-gastos">
+            <tr>
+              <td colspan="5">No hay gastos registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+   <script src="js/auth.js"></script>
+<script src="js/gastos.js"></script>
+  <script src="data/gastos-data.js"></script>
+  <script src="js/gastos.js"></script>
+</body>
+</html>

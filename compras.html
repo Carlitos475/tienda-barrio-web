@@ -1,0 +1,152 @@
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compras - Tienda de Barrio</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo">TB</div>
+        <div class="brand-text">
+          <span class="brand-title">Tienda de Barrio</span>
+          <span class="brand-subtitle">Panel administrador</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="admin.html" class="nav-item">Dashboard</a>
+        <a href="productos.html" class="nav-item">Productos</a>
+        <a href="compras.html" class="nav-item nav-item--active">Compras</a>
+        <a href="ventas.html" class="nav-item">Ventas</a>
+        <a href="fiados.html" class="nav-item">Fiados</a>
+        <a href="gastos.html" class="nav-item">Gastos</a>
+        <a href="reportes.html" class="nav-item">Reportes</a>
+        <a href="configuracion.html" class="nav-item">Configuración</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="topbar__greeting">Ingreso de inventario</p>
+          <h1>Gestión de compras</h1>
+          <p class="topbar__subtitle">
+            Registra compras para aumentar existencias de los productos.
+          </p>
+        </div>
+
+        <div class="topbar__user">
+          <span class="user-name">Administrador</span>
+          <button class="btn btn--outline">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <!-- TARJETAS -->
+      <section class="cards-grid">
+        <article class="card">
+          <h3>Total comprado</h3>
+          <p class="card__value" id="compras-total">$ 0</p>
+          <p class="card__label">Valor acumulado de compras</p>
+        </article>
+
+        <article class="card">
+          <h3>Registros</h3>
+          <p class="card__value" id="compras-cantidad">0</p>
+          <p class="card__label">Compras registradas</p>
+        </article>
+
+        <article class="card">
+          <h3>Hoy</h3>
+          <p class="card__value" id="compras-hoy">$ 0</p>
+          <p class="card__label">Compras realizadas hoy</p>
+        </article>
+
+        <article class="card card--alert">
+          <h3>Unidades compradas</h3>
+          <p class="card__value" id="compras-unidades">0</p>
+          <p class="card__label">Total de unidades ingresadas</p>
+        </article>
+      </section>
+
+      <!-- FORMULARIO -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Registrar compra</h2>
+        </div>
+
+        <form id="form-compra" class="form-grid">
+          <div class="form-group">
+            <label for="select-producto-compra">Producto</label>
+            <select id="select-producto-compra" required>
+              <option value="">Seleccione un producto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cantidad-compra">Cantidad comprada</label>
+            <input type="number" id="cantidad-compra" min="1" placeholder="Ej: 10" required />
+          </div>
+
+          <div class="form-group">
+            <label for="costo-unitario-compra">Costo unitario</label>
+            <input type="number" id="costo-unitario-compra" min="1" placeholder="Ej: 2200" required />
+          </div>
+
+          <div class="form-group">
+            <label for="proveedor-compra">Proveedor</label>
+            <input type="text" id="proveedor-compra" placeholder="Ej: Distribuidora Central" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar compra</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TABLA -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Listado de compras</h2>
+          <span id="contador-compras" class="table-counter">0 registros</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Costo unitario</th>
+              <th>Total</th>
+              <th>Proveedor</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-compras">
+            <tr>
+              <td colspan="6">No hay compras registradas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+   <script src="js/auth.js"></script>
+<script src="js/compras.js"></script>
+  <script src="data/productos-data.js"></script>
+  <script src="data/compras-data.js"></script>
+  <script src="js/compras.js"></script>
+</body>
+</html>

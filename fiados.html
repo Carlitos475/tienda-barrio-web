@@ -1,0 +1,173 @@
+
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiados - Tienda de Barrio</title>
+
+  <!-- Archivo principal de estilos -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Fuente del proyecto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo">TB</div>
+        <div class="brand-text">
+          <span class="brand-title">Tienda de Barrio</span>
+          <span class="brand-subtitle">Panel administrador</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="admin.html" class="nav-item">Dashboard</a>
+        <a href="productos.html" class="nav-item">Productos</a>
+        <a href="compras.html" class="nav-item">Compras</a>
+        <a href="ventas.html" class="nav-item">Ventas</a>
+        <a href="fiados.html" class="nav-item nav-item--active">Fiados</a>
+        <a href="gastos.html" class="nav-item">Gastos</a>
+        <a href="reportes.html" class="nav-item">Reportes</a>
+        <a href="configuracion.html" class="nav-item">Configuración</a>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="topbar__greeting">Cuentas por cobrar</p>
+          <h1>Gestión de fiados</h1>
+          <p class="topbar__subtitle">
+            Consulta clientes con saldo pendiente y registra abonos.
+          </p>
+        </div>
+
+        <div class="topbar__user">
+          <span class="user-name">Administrador</span>
+          <button class="btn btn--outline">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <!-- RESUMEN DE FIADOS -->
+      <section class="cards-grid">
+        <article class="card">
+          <h3>Total pendiente</h3>
+          <p class="card__value" id="fiados-total-pendiente">$ 0</p>
+          <p class="card__label">Saldo total por cobrar</p>
+        </article>
+
+        <article class="card">
+          <h3>Fiados pendientes</h3>
+          <p class="card__value" id="fiados-cantidad-pendientes">0</p>
+          <p class="card__label">Cuentas aún abiertas</p>
+        </article>
+
+        <article class="card">
+          <h3>Fiados pagados</h3>
+          <p class="card__value" id="fiados-cantidad-pagados">0</p>
+          <p class="card__label">Cuentas cerradas</p>
+        </article>
+
+        <article class="card card--alert">
+          <h3>En mora</h3>
+          <p class="card__value" id="fiados-en-mora">0</p>
+          <p class="card__label">Más de 15 días</p>
+        </article>
+      </section>
+
+      <!-- FORMULARIO DE ABONO -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Registrar abono</h2>
+        </div>
+
+        <form id="form-abono" class="form-grid">
+          <div class="form-group">
+            <label for="select-fiado">Seleccionar fiado</label>
+            <select id="select-fiado" required>
+              <option value="">Seleccione una cuenta</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="monto-abono">Monto del abono</label>
+            <input type="number" id="monto-abono" min="1" placeholder="Ej: 5000" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Registrar abono</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TABLA DE FIADOS -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Listado de fiados</h2>
+          <span id="contador-fiados" class="table-counter">0 registros</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Fecha</th>
+              <th>Total fiado</th>
+              <th>Abonado</th>
+              <th>Saldo pendiente</th>
+              <th>Días</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-fiados">
+            <tr>
+              <td colspan="7">No hay fiados registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- HISTORIAL DE ABONOS -->
+      <section class="card">
+        <div class="card__header">
+          <h2>Historial de abonos</h2>
+          <span id="contador-abonos" class="table-counter">0 abonos</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Fecha del abono</th>
+              <th>Monto</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-abonos">
+            <tr>
+              <td colspan="3">No hay abonos registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Orden de carga -->
+   <script src="js/auth.js"></script>
+<script src="js/fiados.js"></script>
+  <script src="data/ventas-data.js"></script>
+  <script src="data/fiados-data.js"></script>
+  <script src="js/fiados.js"></script>
+</body>
+</html>

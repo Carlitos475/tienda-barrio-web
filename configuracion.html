@@ -1,0 +1,167 @@
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuración - Tienda de Barrio</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo" id="brand-logo-config">TB</div>
+        <div class="brand-text">
+          <span class="brand-title" id="brand-title-config">Tienda de Barrio</span>
+          <span class="brand-subtitle" id="brand-subtitle-config">Panel administrador</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="admin.html" class="nav-item">Dashboard</a>
+        <a href="productos.html" class="nav-item">Productos</a>
+        <a href="compras.html" class="nav-item">Compras</a>
+        <a href="ventas.html" class="nav-item">Ventas</a>
+        <a href="fiados.html" class="nav-item">Fiados</a>
+        <a href="gastos.html" class="nav-item">Gastos</a>
+        <a href="reportes.html" class="nav-item">Reportes</a>
+        <a href="configuracion.html" class="nav-item nav-item--active">Configuración</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__content">
+          <div class="page-badge">Personalización del sistema</div>
+          <p class="topbar__greeting">Ajustes generales</p>
+          <h1>Configuración</h1>
+          <p class="topbar__subtitle">
+            Personaliza el nombre de la tienda, los datos visibles del panel y realiza tareas de mantenimiento.
+          </p>
+        </div>
+
+        <div class="topbar__user">
+          <div class="user-chip">
+            <span class="user-chip__dot"></span>
+            <span class="user-name" id="usuario-config-topbar">Administrador</span>
+          </div>
+          <button class="btn btn--outline">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <!-- RESUMEN -->
+      <section class="cards-grid">
+        <article class="card">
+          <h3>Tienda actual</h3>
+          <p class="card__value" id="config-resumen-tienda">Tienda de Barrio</p>
+          <p class="card__label">Nombre visible del sistema</p>
+        </article>
+
+        <article class="card">
+          <h3>Administrador</h3>
+          <p class="card__value" id="config-resumen-admin">Administrador</p>
+          <p class="card__label">Usuario mostrado en el panel</p>
+        </article>
+
+        <article class="card">
+          <h3>Iniciales</h3>
+          <p class="card__value" id="config-resumen-iniciales">TB</p>
+          <p class="card__label">Logo textual del sidebar</p>
+        </article>
+
+        <article class="card card--alert">
+          <h3>Subtítulo</h3>
+          <p class="card__value" id="config-resumen-subtitulo">Panel administrador</p>
+          <p class="card__label">Texto secundario de la marca</p>
+        </article>
+      </section>
+
+      <!-- CONFIGURACIÓN VISUAL -->
+      <section class="card">
+        <div class="card__header">
+          <div>
+            <h2>Editar configuración visual</h2>
+            <p class="section-helper">Los cambios se guardan en el navegador actual.</p>
+          </div>
+        </div>
+
+        <form id="form-configuracion" class="form-grid">
+          <div class="form-group">
+            <label for="nombre-tienda">Nombre de la tienda</label>
+            <input type="text" id="nombre-tienda" placeholder="Ej: Tienda La Esquina" required />
+          </div>
+
+          <div class="form-group">
+            <label for="subtitulo-tienda">Subtítulo</label>
+            <input type="text" id="subtitulo-tienda" placeholder="Ej: Sistema administrativo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="nombre-administrador">Nombre del administrador</label>
+            <input type="text" id="nombre-administrador" placeholder="Ej: Carlos Pérez" required />
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje-bienvenida">Mensaje corto</label>
+            <input type="text" id="mensaje-bienvenida" placeholder="Ej: Panel principal" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar configuración</button>
+            <button type="button" id="btn-restaurar-config" class="btn btn--outline">Restaurar valores</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- MANTENIMIENTO -->
+      <section class="card">
+        <div class="card__header">
+          <div>
+            <h2>Mantenimiento del sistema</h2>
+            <p class="section-helper">
+              Usa estas opciones solo cuando necesites limpiar datos para entregar el sistema o empezar desde cero.
+            </p>
+          </div>
+        </div>
+
+        <div class="maintenance-grid">
+          <article class="maintenance-box">
+            <h3>Limpiar productos</h3>
+            <p>
+              Elimina únicamente el inventario de productos y deja el módulo de productos vacío.
+              Los demás registros del sistema se conservan.
+            </p>
+            <button id="btn-limpiar-productos-config" class="btn btn--warning" type="button">
+              Limpiar productos
+            </button>
+          </article>
+
+          <article class="maintenance-box maintenance-box--danger">
+            <h3>Reiniciar sistema completo</h3>
+            <p>
+              Elimina productos, ventas, fiados, abonos, gastos, compras y configuración.
+              El sistema quedará completamente limpio.
+            </p>
+            <button id="btn-reiniciar-sistema-config" class="btn btn--danger" type="button">
+              Reiniciar sistema
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+   <script src="js/auth.js"></script>
+   <script src="js/configuracion.js"></script>
+  <script src="data/configuracion-data.js"></script>
+  <script src="js/configuracion.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<script src="js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reportes - Tienda de Barrio</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- SheetJS -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+  <!-- jsPDF -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <!-- AutoTable para tablas elegantes en PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo" id="brand-logo-reportes">TB</div>
+        <div class="brand-text">
+          <span class="brand-title" id="brand-title-reportes">Tienda de Barrio</span>
+          <span class="brand-subtitle" id="brand-subtitle-reportes">Panel administrador</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="admin.html" class="nav-item">Dashboard</a>
+        <a href="productos.html" class="nav-item">Productos</a>
+        <a href="compras.html" class="nav-item">Compras</a>
+        <a href="ventas.html" class="nav-item">Ventas</a>
+        <a href="fiados.html" class="nav-item">Fiados</a>
+        <a href="gastos.html" class="nav-item">Gastos</a>
+        <a href="reportes.html" class="nav-item nav-item--active">Reportes</a>
+        <a href="configuracion.html" class="nav-item">Configuración</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__content">
+          <div class="page-badge" id="badge-reportes">Inteligencia del negocio</div>
+          <p class="topbar__greeting">Análisis del negocio</p>
+          <h1>Reportes generales</h1>
+          <p class="topbar__subtitle">
+            Consulta indicadores clave de ventas, costos, gastos, cartera y comportamiento de la tienda.
+          </p>
+        </div>
+
+        <div class="topbar__user">
+          <div class="user-chip">
+            <span class="user-chip__dot"></span>
+            <span class="user-name" id="usuario-reportes-topbar">Administrador</span>
+          </div>
+          <button class="btn btn--outline">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <!-- EXPORTACIÓN -->
+      <section class="card section-card">
+        <div class="card__header">
+          <div>
+            <h2>Exportación de reportes</h2>
+            <p class="section-helper">Descarga el informe en Excel o PDF con resumen, gráfica y tablas explicativas.</p>
+          </div>
+
+<div class="export-actions">
+  <button id="btn-exportar-excel" class="btn btn--success" type="button">
+    Exportar Excel
+  </button>
+  <button id="btn-exportar-pdf" class="btn btn--danger" type="button">
+    Exportar PDF
+  </button>
+  <a href="reporte-ejecutivo.html" target="_blank" class="btn btn--outline">
+    Ver informe ejecutivo
+  </a>
+</div>
+      </section>
+
+      <!-- TARJETAS -->
+      <section class="cards-grid cards-grid--5">
+        <article class="card stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">🛒</span>
+            <span class="stat-card__tag">Ingresos</span>
+          </div>
+          <h3>Ventas acumuladas</h3>
+          <p class="card__value" id="reporte-ventas">$ 0</p>
+          <p class="card__label">Total vendido</p>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">📦</span>
+            <span class="stat-card__tag">Costo</span>
+          </div>
+          <h3>Costo de lo vendido</h3>
+          <p class="card__value" id="reporte-costos">$ 0</p>
+          <p class="card__label">Costo real de los productos vendidos</p>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">💸</span>
+            <span class="stat-card__tag">Egresos</span>
+          </div>
+          <h3>Gastos acumulados</h3>
+          <p class="card__value" id="reporte-gastos">$ 0</p>
+          <p class="card__label">Total egresado</p>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">📋</span>
+            <span class="stat-card__tag">Cartera</span>
+          </div>
+          <h3>Fiado pendiente</h3>
+          <p class="card__value" id="reporte-fiados">$ 0</p>
+          <p class="card__label">Saldo total por cobrar</p>
+        </article>
+
+        <article class="card card--alert stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__icon">📊</span>
+            <span class="stat-card__tag">Resultado</span>
+          </div>
+          <h3>Utilidad estimada</h3>
+          <p class="card__value" id="reporte-utilidad">$ 0</p>
+          <p class="card__label">Ventas - costo de lo vendido - gastos</p>
+        </article>
+      </section>
+
+      <!-- GRÁFICA -->
+      <section class="card section-card">
+        <div class="card__header">
+          <div>
+            <h2>Gráfico del negocio</h2>
+            <p class="section-helper">Comparación entre ventas, costos, gastos y utilidad.</p>
+          </div>
+        </div>
+
+        <div class="chart-box chart-box--large">
+          <canvas id="grafico-reportes"></canvas>
+        </div>
+      </section>
+
+      <!-- INTERPRETACIÓN RÁPIDA -->
+      <section class="card section-card">
+        <div class="card__header">
+          <div>
+            <h2>Lectura rápida del reporte</h2>
+            <p class="section-helper">Explicación práctica para el tendero.</p>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+          <article class="insight-box">
+            <h3>Si la utilidad sale en verde</h3>
+            <p>Significa que las ventas alcanzaron para cubrir el costo de los productos vendidos y también los gastos del negocio.</p>
+          </article>
+
+          <article class="insight-box insight-box--danger">
+            <h3>Si la utilidad sale en rojo</h3>
+            <p>Significa que los gastos y costos están superando lo vendido, por lo tanto hay pérdida estimada.</p>
+          </article>
+
+          <article class="insight-box">
+            <h3>Si el fiado pendiente sube</h3>
+            <p>Hay más dinero por cobrar a clientes. Eso no es dinero disponible todavía hasta que lo paguen.</p>
+          </article>
+
+          <article class="insight-box">
+            <h3>Si los gastos suben mucho</h3>
+            <p>La utilidad baja, aunque vendas bien. Por eso es importante controlar gastos del negocio.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EXPLICACIÓN DE CONCEPTOS -->
+      <section class="card section-card">
+        <div class="card__header">
+          <div>
+            <h2>Qué significa cada concepto</h2>
+            <p class="section-helper">Explicación sencilla para entender el reporte.</p>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Explicación sencilla</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ventas acumuladas</td>
+              <td>Es todo el dinero que ha entrado por las ventas registradas en el sistema.</td>
+            </tr>
+            <tr>
+              <td>Costo de lo vendido</td>
+              <td>Es lo que costaron los productos que ya se vendieron. No es el precio de venta, sino el costo de compra de esos productos.</td>
+            </tr>
+            <tr>
+              <td>Gastos acumulados</td>
+              <td>Es la suma de pagos del negocio como servicios, arriendo, transporte, papelería y otros egresos.</td>
+            </tr>
+            <tr>
+              <td>Fiado pendiente</td>
+              <td>Es el dinero que los clientes todavía deben pagar por ventas fiadas.</td>
+            </tr>
+            <tr>
+              <td>Utilidad estimada</td>
+              <td>Es lo que queda después de restar a las ventas el costo de los productos vendidos y también los gastos del negocio.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- CÁLCULO -->
+      <section class="card section-card">
+        <div class="card__header">
+          <div>
+            <h2>Cómo se calcula la utilidad</h2>
+            <p class="section-helper">Resumen claro para el tendero.</p>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-calculo-utilidad">
+            <tr>
+              <td>Ventas acumuladas</td>
+              <td>$ 0</td>
+            </tr>
+            <tr>
+              <td>(-) Costo de lo vendido</td>
+              <td>$ 0</td>
+            </tr>
+            <tr>
+              <td>(-) Gastos acumulados</td>
+              <td>$ 0</td>
+            </tr>
+            <tr>
+              <td><strong>(=) Utilidad estimada</strong></td>
+              <td><strong>$ 0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- MEDIOS DE PAGO -->
+      <section class="card section-card">
+        <div class="card__header">
+          <div>
+            <h2>Resumen por medio de pago</h2>
+            <p class="section-helper">Distribución del ingreso según la forma de pago.</p>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Medio de pago</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-medios-pago">
+            <tr>
+              <td colspan="2">Sin datos</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- PRODUCTOS MÁS VENDIDOS -->
+      <section class="card section-card">
+        <div class="card__header">
+          <div>
+            <h2>Productos más vendidos</h2>
+            <p class="section-helper">Ranking de unidades vendidas por producto.</p>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad vendida</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-productos-vendidos">
+            <tr>
+              <td colspan="2">Sin datos</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/productos-data.js"></script>
+  <script src="data/ventas-data.js"></script>
+  <script src="data/gastos-data.js"></script>
+  <script src="data/fiados-data.js"></script>
+  <script src="data/configuracion-data.js"></script>
+  <script src="js/reportes.js"></script>
+</body>
+</html>
